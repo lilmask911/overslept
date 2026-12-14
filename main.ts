@@ -1,17 +1,24 @@
-// One-line entry for the make.fun bounty below.
-// Written to /output/entry.txt for the judge.
+// Overslept entry: legally required to stay in bed.
+// This program files the excuse into entry.txt.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const line = "My bed filed a restraining order against my alarm, and legally I had to stay.";
+const BED_EXCUSE =
+  "My bed filed a restraining order against my alarm, and legally I had to stay.";
 
-if (line.length < 1 || line.length > 200) {
-  console.error(`entry line is ${line.length} characters`);
-  process.exit(1);
+function validateExcuse(text: string): void {
+  if (text.length < 1 || text.length > 160) {
+    throw new Error(`overslept excuse must be 1-160 chars, got ${text.length}`);
+  }
 }
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, 'entry.txt'), line + '\n');
-console.log(line);
+validateExcuse(BED_EXCUSE);
+
+const bedroomDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(bedroomDir, { recursive: true });
+const targetFile = join(bedroomDir, "entry.txt");
+writeFileSync(targetFile, BED_EXCUSE + "\n", "utf8");
+console.log(`overslept excuse filed (${BED_EXCUSE.length} chars)`);
+// Show the excuse itself, no snoozing on manual runs.
+console.log(BED_EXCUSE);
